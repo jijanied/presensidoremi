@@ -37,28 +37,23 @@
 html{scroll-behavior:smooth;}
 body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);min-height:100vh;color:var(--text);overflow-x:hidden;}
 
-/* BG */
 .bg-art{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
 .bg-art::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(245,166,35,.15) 0%,transparent 70%);top:-150px;left:-150px;animation:f1 12s ease-in-out infinite;}
 .bg-art::after{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(249,115,22,.12) 0%,transparent 70%);bottom:-100px;right:-100px;animation:f2 15s ease-in-out infinite;}
 @keyframes f1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,60px) scale(1.1)}66%{transform:translate(-20px,30px) scale(.95)}}
 @keyframes f2{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-50px,-40px) scale(1.05)}66%{transform:translate(30px,-20px) scale(.9)}}
 
-/* LAYOUT */
 .page{position:relative;z-index:1;min-height:100vh;padding:clamp(16px,4vw,40px) clamp(12px,4vw,24px);display:flex;flex-direction:column;align-items:center;}
 .card{width:100%;max-width:540px;background:var(--card);border:1px solid var(--card-border);border-radius:28px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4);}
 
-/* HEADER */
 .header{padding:clamp(24px,5vw,36px) clamp(20px,5vw,32px) clamp(20px,4vw,28px);text-align:center;background:rgba(255,255,255,.03);border-bottom:1px solid var(--card-border);}
 .logo{width:clamp(56px,12vw,72px);height:clamp(56px,12vw,72px);border-radius:20px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:clamp(24px,5vw,32px);margin:0 auto 14px;box-shadow:0 8px 24px rgba(245,166,35,.35);}
 .title{font-size:clamp(22px,5vw,30px);font-weight:700;letter-spacing:-.5px;background:linear-gradient(135deg,#fff 30%,var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
 .subtitle{color:var(--muted);font-size:clamp(11px,2.5vw,13px);margin-top:5px;letter-spacing:.5px;}
 
-/* VIEWS */
 .view{display:none;}
 .view.active{display:block;}
 
-/* FORM */
 .form-body{padding:clamp(18px,4vw,28px) clamp(16px,4vw,28px);}
 .section-label{font-size:10px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--card-border);}
 .field{margin-bottom:16px;}
@@ -78,7 +73,6 @@ input[type="date"]::-webkit-calendar-picker-indicator,
 input[type="month"]::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.6;cursor:pointer;}
 textarea{resize:none;min-height:clamp(72px,15vw,90px);line-height:1.6;}
 
-/* PERTEMUAN KE */
 .pertemuan-input-wrap{display:flex;align-items:center;gap:10px;padding:clamp(11px,2.5vw,13px) clamp(12px,3vw,15px);border-radius:var(--radius-sm);border:1px solid var(--input-border);background:var(--input-bg);min-height:46px;cursor:text;transition:border-color var(--tr),box-shadow var(--tr),background var(--tr);}
 .pertemuan-input-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--input-focus);}
 .pertemuan-input-wrap.loaded{border-color:rgba(245,166,35,.4);background:rgba(245,166,35,.06);}
@@ -90,7 +84,6 @@ textarea{resize:none;min-height:clamp(72px,15vw,90px);line-height:1.6;}
 .pertemuan-badge-inline{font-size:18px;flex-shrink:0;line-height:1;}
 .pertemuan-spin{width:14px;height:14px;border:2px solid rgba(245,166,35,.3);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;display:none;flex-shrink:0;margin-left:auto;}
 
-/* GURU STATUS BADGE */
 .guru-status-wrap{display:flex;align-items:center;gap:10px;padding:clamp(10px,2.5vw,12px) clamp(12px,3vw,15px);border-radius:var(--radius-sm);border:1px solid var(--input-border);background:var(--input-bg);min-height:44px;transition:border-color var(--tr),background var(--tr);}
 .guru-status-wrap.is-tetap{border-color:rgba(96,165,250,.35);background:rgba(96,165,250,.07);}
 .guru-status-wrap.is-pengganti{border-color:rgba(167,139,250,.35);background:rgba(167,139,250,.07);}
@@ -100,7 +93,6 @@ textarea{resize:none;min-height:clamp(72px,15vw,90px);line-height:1.6;}
 .guru-status-badge.empty{background:var(--input-bg);color:var(--muted);border:1px solid var(--input-border);}
 .guru-spin{width:14px;height:14px;border:2px solid rgba(245,166,35,.3);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;display:none;flex-shrink:0;}
 
-/* SEARCHABLE DROPDOWN */
 .searchable-wrap{position:relative;}
 .searchable-input-row{display:flex;align-items:center;width:100%;padding:clamp(11px,2.5vw,13px) clamp(12px,3vw,15px);border-radius:var(--radius-sm);border:1px solid var(--input-border);background:var(--input-bg);transition:border-color var(--tr),box-shadow var(--tr);cursor:text;}
 .searchable-input-row.open,.searchable-input-row:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--input-focus);}
@@ -124,10 +116,11 @@ textarea{resize:none;min-height:clamp(72px,15vw,90px);line-height:1.6;}
 .sd-item .sd-initial{width:26px;height:26px;border-radius:50%;background:rgba(245,166,35,.15);color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .sd-item.selected .sd-initial{background:rgba(245,166,35,.25);}
 .sd-empty{padding:16px 14px;text-align:center;color:var(--muted);font-size:13px;}
+.sd-item.disabled{opacity:.45;cursor:not-allowed;}
+.sd-item.disabled:hover{background:transparent;color:var(--text);}
 .sd-letter-group{padding:6px 14px 2px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,166,35,.45);border-top:1px solid rgba(255,255,255,.05);}
 .sd-letter-group:first-child{border-top:none;}
 
-/* STATUS */
 .status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,2vw,10px);}
 .radio-box{position:relative;}
 .radio-box input{position:absolute;opacity:0;width:0;height:0;}
@@ -137,7 +130,6 @@ textarea{resize:none;min-height:clamp(72px,15vw,90px);line-height:1.6;}
 .radio-box input:checked + label.lbl-izin{background:var(--amber-bg);border-color:var(--amber);color:var(--amber);font-weight:600;}
 .radio-box input:checked + label.lbl-alpha{background:var(--red-bg);border-color:var(--red);color:var(--red);font-weight:600;}
 
-/* UPLOAD */
 .upload-area{border:1.5px dashed var(--input-border);border-radius:var(--radius-sm);padding:clamp(16px,4vw,22px);text-align:center;position:relative;cursor:pointer;transition:all var(--tr);}
 .upload-area:hover{border-color:var(--accent);background:rgba(245,166,35,.04);}
 .upload-area input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
@@ -148,7 +140,6 @@ textarea{resize:none;min-height:clamp(72px,15vw,90px);line-height:1.6;}
 .file-preview.show{display:flex;}
 .divider{border:none;border-top:1px solid var(--card-border);margin:clamp(14px,3vw,20px) 0;}
 
-/* BUTTON */
 .btn-submit{width:100%;padding:clamp(13px,3vw,15px);border-radius:var(--radius-sm);border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:clamp(14px,3vw,15px);font-weight:700;font-family:inherit;cursor:pointer;transition:all var(--tr);display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 20px rgba(245,166,35,.3);margin-top:8px;letter-spacing:.2px;}
 .btn-submit:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 28px rgba(245,166,35,.45);}
 .btn-submit:active:not(:disabled){transform:translateY(0) scale(.99);}
@@ -156,22 +147,18 @@ textarea{resize:none;min-height:clamp(72px,15vw,90px);line-height:1.6;}
 .spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none;flex-shrink:0;}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* ALERT */
 .alert{border-radius:var(--radius-sm);padding:clamp(10px,2.5vw,13px) clamp(12px,3vw,15px);font-size:clamp(12px,2.5vw,13px);display:none;align-items:flex-start;gap:8px;margin-bottom:16px;line-height:1.5;}
 .alert.success{background:var(--green-bg);color:var(--green);border:1px solid rgba(74,222,128,.25);display:flex;}
 .alert.error{background:var(--red-bg);color:var(--red);border:1px solid rgba(248,113,113,.25);display:flex;}
 
-/* BANNER CUTI TANGGAL 1 (BARU) */
 .cuti-banner{display:none;margin-bottom:16px;padding:12px 15px;border-radius:var(--radius-sm);background:var(--blue-bg);border:1px solid rgba(96,165,250,.3);color:var(--blue);font-size:12px;line-height:1.6;}
 
-/* SUCCESS */
 .success-view{padding:clamp(28px,6vw,48px) clamp(20px,5vw,36px);text-align:center;}
 .success-icon{width:clamp(64px,15vw,80px);height:clamp(64px,15vw,80px);border-radius:50%;background:var(--green-bg);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:clamp(28px,7vw,36px);margin:0 auto 18px;animation:popIn .4s cubic-bezier(.175,.885,.32,1.275);}
 @keyframes popIn{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
 .success-title{font-size:clamp(18px,4.5vw,22px);font-weight:700;margin-bottom:8px;}
 .success-sub{color:var(--muted);font-size:clamp(12px,2.5vw,14px);line-height:1.6;margin-bottom:20px;}
 
-/* SUMMARY */
 .data-summary{background:var(--input-bg);border:1px solid var(--input-border);border-radius:var(--radius-sm);padding:clamp(12px,3vw,16px);margin-bottom:20px;text-align:left;}
 .data-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:6px 0;font-size:clamp(12px,2.5vw,13px);border-bottom:1px solid rgba(255,255,255,.05);}
 .data-row:last-child{border-bottom:none;}
@@ -186,18 +173,14 @@ textarea{resize:none;min-height:clamp(72px,15vw,90px);line-height:1.6;}
 .badge-guru-tetap{background:var(--blue-bg);color:var(--blue);border:1px solid rgba(96,165,250,.3);}
 .badge-guru-pengganti{background:var(--purple-bg);color:var(--purple);border:1px solid rgba(167,139,250,.3);}
 
-/* BTN ROW */
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 .btn-secondary{padding:clamp(11px,2.5vw,13px);border-radius:var(--radius-sm);border:1px solid var(--input-border);background:var(--input-bg);color:var(--text);font-size:clamp(12px,2.5vw,13px);font-weight:600;font-family:inherit;cursor:pointer;transition:all var(--tr);display:flex;align-items:center;justify-content:center;gap:6px;}
 .btn-secondary:hover{background:var(--card-hover);border-color:rgba(255,255,255,.2);}
 
-/* EDIT BANNER */
 .edit-banner{margin-bottom:16px;padding:clamp(10px,2.5vw,12px) clamp(12px,3vw,15px);background:var(--amber-bg);border:1px solid rgba(251,191,36,.25);border-radius:var(--radius-sm);font-size:clamp(11px,2.5vw,12px);color:var(--amber);display:flex;align-items:center;gap:8px;}
 
-/* PERTEMUAN WARNING */
 .pertemuan-warning{display:none;margin-top:8px;padding:10px 14px;border-radius:10px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.35);color:#fbbf24;font-size:12px;line-height:1.6;}
 
-/* RIWAYAT */
 .r-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0;}
 .r-sum-box{background:var(--input-bg);border:1px solid var(--input-border);border-radius:var(--radius-sm);padding:10px 4px;text-align:center;}
 .r-sum-num{font-size:20px;font-weight:700;color:var(--accent);}
@@ -212,10 +195,8 @@ textarea{resize:none;min-height:clamp(72px,15vw,90px);line-height:1.6;}
 .r-materi b{color:var(--accent);font-weight:600;}
 .r-empty{text-align:center;color:var(--muted);font-size:13px;padding:24px 0;}
 
-/* FOOTER */
 .footer{text-align:center;color:rgba(245,240,232,.3);font-size:clamp(10px,2vw,11px);padding:clamp(12px,3vw,18px) 20px;border-top:1px solid var(--card-border);letter-spacing:.3px;}
 
-/* MOBILE */
 @media(max-width:380px){
   .card{border-radius:20px;}
   .status-grid{gap:6px;}
@@ -225,6 +206,7 @@ textarea{resize:none;min-height:clamp(72px,15vw,90px);line-height:1.6;}
 @media(min-width:600px){.page{padding:40px 24px;}}
 </style>
 </head>
+
 <body>
 
 <div class="bg-art"></div>
@@ -232,7 +214,6 @@ textarea{resize:none;min-height:clamp(72px,15vw,90px);line-height:1.6;}
 <div class="page">
   <div class="card">
 
-    <!-- HEADER -->
     <div class="header">
       <div class="logo">🎵</div>
       <div class="title">Doremi</div>
@@ -283,6 +264,7 @@ textarea{resize:none;min-height:clamp(72px,15vw,90px);line-height:1.6;}
             ✏️ Auto-hitung, tapi bisa diubah manual jika perlu
           </div>
           <div class="pertemuan-warning" id="f-pertemuan-warning"></div>
+          <div id="f-paket-info" style="display:none;margin-top:8px;"></div>
         </div>
 
         <div class="field">
@@ -329,7 +311,6 @@ textarea{resize:none;min-height:clamp(72px,15vw,90px);line-height:1.6;}
           </div>
         </div>
 
-        <!-- MATERI (BARU) -->
         <div class="field">
           <label>Materi yang Diajarkan</label>
           <textarea id="f-materi" placeholder="Contoh: tangga nada C mayor, lagu Twinkle Twinkle..."></textarea>
@@ -475,7 +456,6 @@ textarea{resize:none;min-height:clamp(72px,15vw,90px);line-height:1.6;}
           </div>
         </div>
 
-        <!-- MATERI (BARU) -->
         <div class="field">
           <label>Materi yang Diajarkan</label>
           <textarea id="e-materi" placeholder="Contoh: tangga nada C mayor, lagu Twinkle Twinkle..."></textarea>
@@ -574,6 +554,7 @@ let allSiswa       = [];
 let allGuru        = [];
 
 const paketSiswaCache = {};
+const paketInfoCache  = {};
 const guruTetapCache  = {};
 
 let pertemuanRequestSeq = { f: 0, e: 0 };
@@ -729,13 +710,15 @@ class SearchableDropdown {
       const initial = s.nama.substring(0, 2).toUpperCase();
       const isSel   = s.nama === this.selected;
       const display = q ? this._highlight(s.nama, q) : s.nama;
-      html += `<div class="sd-item${isSel ? ' selected' : ''}" data-val="${s.nama}" data-id="${s.id || ''}">
+      const isCuti  = s.status === 'Cuti';
+      html += `<div class="sd-item${isSel ? ' selected' : ''}${isCuti ? ' disabled' : ''}" data-val="${s.nama}" data-id="${s.id || ''}">
         <span class="sd-initial">${initial}</span>${display}
+        ${isCuti ? '<span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:20px;background:var(--amber-bg);color:var(--amber);border:1px solid rgba(251,191,36,.3);">Cuti</span>' : ''}
       </div>`;
     });
     this.list.innerHTML = html;
 
-    this.list.querySelectorAll('.sd-item').forEach(el => {
+    this.list.querySelectorAll('.sd-item:not(.disabled)').forEach(el => {
       el.addEventListener('mousedown', e => {
         e.preventDefault();
         this._select(el.dataset.val, el.dataset.id);
@@ -765,7 +748,7 @@ class SearchableDropdown {
   }
 
   _onKey(e) {
-    const items = [...this.list.querySelectorAll('.sd-item')];
+    const items = [...this.list.querySelectorAll('.sd-item:not(.disabled)')];
     if (!items.length) return;
     if (e.key === 'ArrowDown') {
       e.preventDefault();
@@ -882,7 +865,7 @@ function updateGuruStatusBadge(prefix, namaGuru, guruTetap) {
 }
 
 // =====================================================================
-// FETCH TOTAL PERTEMUAN PAKET SISWA (dengan cache)
+// FETCH PAKET SISWA (dengan cache): total pertemuan, nama paket, tanggal mulai
 // =====================================================================
 async function fetchPaketSiswa(namaSiswa) {
   if (!namaSiswa) return;
@@ -893,6 +876,7 @@ async function fetchPaketSiswa(namaSiswa) {
     const json = await res.json();
     if (json.status === 'ok') {
       paketSiswaCache[namaSiswa] = json.totalPertemuan || 0;
+      paketInfoCache[namaSiswa]  = json;
     }
   } catch (e) {
     console.warn('Gagal fetch paket siswa:', e);
@@ -921,6 +905,45 @@ function cekWarningPertemuan(prefix, namaSiswa, pertemuanKe) {
 }
 
 // =====================================================================
+// KARTU INFO PAKET (nama paket, total/sisa pertemuan, periode mulai)
+// =====================================================================
+function renderPaketInfo(prefix, nama, ke) {
+  const el = document.getElementById(prefix + '-paket-info');
+  if (!el) return;
+  const info = paketInfoCache[nama];
+  if (!nama || !info || !info.namaPaket) { el.style.display = 'none'; return; }
+
+  const total = info.totalPertemuan || 0;
+  const ke_   = parseInt(ke) || 0;
+  let warna = 'var(--blue)', bg = 'var(--blue-bg)', bd = 'rgba(96,165,250,.3)';
+  let baris2 = '';
+
+  if (total > 0) {
+    baris2 = `Total ${total} pertemuan`;
+    if (ke_ > 0) {
+      const sisa = total - ke_;
+      baris2 = `Pertemuan ke-${ke_} dari ${total}` + (sisa > 0 ? ` · sisa ${sisa} setelah hari ini` : '');
+      if (ke_ > total)        { warna='var(--red)';   bg='var(--red-bg)';   bd='rgba(248,113,113,.3)'; baris2 += ' · ⚠️ paket sudah habis, hubungi admin'; }
+      else if (ke_ === total) { warna='var(--amber)'; bg='var(--amber-bg)'; bd='rgba(251,191,36,.3)';  baris2 += ' · ⚠️ pertemuan terakhir paket'; }
+    }
+  } else {
+    baris2 = 'Jumlah pertemuan paket belum diatur di sheet SPP';
+  }
+
+  let baris3 = '';
+  if (info.tglAcuan) {
+    const [y, m, d] = info.tglAcuan.split('-').map(Number);
+    baris3 = 'Periode mulai: ' + new Date(y, m - 1, d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  el.innerHTML = `<div style="padding:10px 14px;border-radius:10px;background:${bg};border:1px solid ${bd};color:${warna};font-size:12px;line-height:1.7;">
+    📦 <b>${escHtml(info.namaPaket)}</b>
+    ${baris2 ? '<br>' + baris2 : ''}${baris3 ? '<br><span style="opacity:.8">' + baris3 + '</span>' : ''}
+  </div>`;
+  el.style.display = 'block';
+}
+
+// =====================================================================
 // FETCH PERTEMUAN KE (prefix: 'f' atau 'e')
 // =====================================================================
 async function fetchPertemuan(nama, prefix) {
@@ -942,6 +965,7 @@ async function fetchPertemuan(nama, prefix) {
     input.placeholder = 'Pilih nama siswa dahulu...';
     input.style.color = 'var(--muted)';
     if (warningEl) warningEl.style.display = 'none';
+    renderPaketInfo(prefix, '', 0);
     return;
   }
 
@@ -952,6 +976,8 @@ async function fetchPertemuan(nama, prefix) {
   if (spin) spin.style.display = 'block';
 
   await fetchPaketSiswa(nama);
+  if (mySeq !== pertemuanRequestSeq[prefix]) return;
+  renderPaketInfo(prefix, nama, null);
 
   try {
     const res  = await fetch(SCRIPT_URL + '?action=getPertemuan&nama=' + encodeURIComponent(nama));
@@ -968,10 +994,12 @@ async function fetchPertemuan(nama, prefix) {
       box.classList.add('loaded');
 
       cekWarningPertemuan(prefix, nama, pertemuanKe);
+      renderPaketInfo(prefix, nama, pertemuanKe);
 
       input.oninput = () => {
         const val = parseInt(input.value) || 0;
         cekWarningPertemuan(prefix, nama, val);
+        renderPaketInfo(prefix, nama, val);
       };
     } else {
       input.placeholder = '⚠️ Gagal mengambil data';
@@ -1159,6 +1187,7 @@ function goNew() {
 
   const warningEl = document.getElementById('f-pertemuan-warning');
   if (warningEl) warningEl.style.display = 'none';
+  renderPaketInfo('f', '', 0);
 
   setPertemuanVisibility('f', false);
   updateGuruStatusBadge('f', '', '');
