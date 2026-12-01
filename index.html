@@ -172,6 +172,7 @@ textarea{resize:none;min-height:clamp(72px,15vw,90px);line-height:1.6;}
 .badge-id{background:rgba(255,255,255,.07);color:var(--muted);border:1px solid rgba(255,255,255,.12);font-family:monospace;font-size:10px;}
 .badge-guru-tetap{background:var(--blue-bg);color:var(--blue);border:1px solid rgba(96,165,250,.3);}
 .badge-guru-pengganti{background:var(--purple-bg);color:var(--purple);border:1px solid rgba(167,139,250,.3);}
+.badge-rapel{background:var(--red-bg);color:var(--red);border:1px solid rgba(248,113,113,.3);}
 
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 .btn-secondary{padding:clamp(11px,2.5vw,13px);border-radius:var(--radius-sm);border:1px solid var(--input-border);background:var(--input-bg);color:var(--text);font-size:clamp(12px,2.5vw,13px);font-weight:600;font-family:inherit;cursor:pointer;transition:all var(--tr);display:flex;align-items:center;justify-content:center;gap:6px;}
@@ -181,7 +182,7 @@ textarea{resize:none;min-height:clamp(72px,15vw,90px);line-height:1.6;}
 
 .pertemuan-warning{display:none;margin-top:8px;padding:10px 14px;border-radius:10px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.35);color:#fbbf24;font-size:12px;line-height:1.6;}
 
-.r-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0;}
+.r-summary{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0;}
 .r-sum-box{background:var(--input-bg);border:1px solid var(--input-border);border-radius:var(--radius-sm);padding:10px 4px;text-align:center;}
 .r-sum-num{font-size:20px;font-weight:700;color:var(--accent);}
 .r-sum-lbl{font-size:10px;color:var(--muted);letter-spacing:.5px;margin-top:2px;}
@@ -193,6 +194,7 @@ textarea{resize:none;min-height:clamp(72px,15vw,90px);line-height:1.6;}
 .r-ket{margin-top:6px;font-size:12px;color:var(--muted);font-style:italic;}
 .r-materi{margin-top:6px;font-size:12px;color:var(--text);}
 .r-materi b{color:var(--accent);font-weight:600;}
+.r-ts{margin-top:6px;font-size:11px;color:rgba(245,240,232,.4);}
 .r-empty{text-align:center;color:var(--muted);font-size:13px;padding:24px 0;}
 
 .footer{text-align:center;color:rgba(245,240,232,.3);font-size:clamp(10px,2vw,11px);padding:clamp(12px,3vw,18px) 20px;border-top:1px solid var(--card-border);letter-spacing:.3px;}
@@ -204,6 +206,27 @@ textarea{resize:none;min-height:clamp(72px,15vw,90px);line-height:1.6;}
   .btn-row{grid-template-columns:1fr;}
 }
 @media(min-width:600px){.page{padding:40px 24px;}}
+
+.warn-banner{display:none;margin-bottom:18px;padding:12px 15px;border-radius:var(--radius-sm);background:var(--amber-bg);border:1px solid rgba(251,191,36,.35);color:var(--amber);font-size:12px;line-height:1.7;text-align:left;}
+.badge-habis{margin-left:auto;font-size:10px;padding:2px 8px;border-radius:20px;background:var(--red-bg);color:var(--red);border:1px solid rgba(248,113,113,.3);white-space:nowrap;}
+
+/* ===== TAMPILAN PC / LAYAR LEBAR ===== */
+@media(min-width:900px){
+  .page{padding:48px 32px;}
+  .card{max-width:960px;}
+  .header{padding:36px 40px 28px;}
+  .form-body{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;padding:36px 40px;}
+  .form-body > *{grid-column:1 / -1;}
+  .form-body > .field{grid-column:auto;}
+  .form-body > .field:has(.status-grid){grid-column:1 / -1;}
+  .success-view{max-width:600px;margin:0 auto;padding:48px 24px;}
+  #r-list{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;}
+  #r-list .r-empty{grid-column:1 / -1;}
+  .r-sum-num{font-size:24px;}
+}
+@media(min-width:1280px){
+  .card{max-width:1040px;}
+}
 </style>
 </head>
 
@@ -360,6 +383,7 @@ textarea{resize:none;min-height:clamp(72px,15vw,90px);line-height:1.6;}
         <div class="success-icon">✅</div>
         <div class="success-title">Presensi Terkirim!</div>
         <div class="success-sub" id="success-sub">Data berhasil disimpan ke spreadsheet.</div>
+        <div class="warn-banner" id="success-warning"></div>
 
         <div class="data-summary" id="summary-box"></div>
 
@@ -546,7 +570,7 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzDgJIFdTkeVht-QyTIE
 // ============================================================
 
 // Tanggal 1 tiap bulan otomatis cuti. false = matikan (samakan dengan Code.gs)
-const CUTI_TANGGAL_1 = true;
+const CUTI_TANGGAL_1 = false;
 
 let lastSubmitted  = null;
 let lastRowIndex   = null;
@@ -713,7 +737,9 @@ class SearchableDropdown {
       const isCuti  = s.status === 'Cuti';
       html += `<div class="sd-item${isSel ? ' selected' : ''}${isCuti ? ' disabled' : ''}" data-val="${s.nama}" data-id="${s.id || ''}">
         <span class="sd-initial">${initial}</span>${display}
-        ${isCuti ? '<span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:20px;background:var(--amber-bg);color:var(--amber);border:1px solid rgba(251,191,36,.3);">Cuti</span>' : ''}
+        ${isCuti ? (s.alasan === 'paket_habis'
+          ? '<span class="badge-habis">Paket habis · bayar dulu</span>'
+          : '<span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:20px;background:var(--amber-bg);color:var(--amber);border:1px solid rgba(251,191,36,.3);">Cuti</span>') : ''}
       </div>`;
     });
     this.list.innerHTML = html;
@@ -787,6 +813,7 @@ const sdForm = new SearchableDropdown({
   onSelect: (nama) => {
     fetchPertemuan(nama, 'f');
     fetchGuruTetap(nama, 'f');
+    cekDuplikat('f');
   }
 });
 
@@ -796,6 +823,7 @@ const sdEdit = new SearchableDropdown({
   hiddenId: 'e-nama',
   onSelect: (nama) => {
     fetchGuruTetap(nama, 'e');
+    cekDuplikat('e');
   }
 });
 
@@ -832,6 +860,45 @@ const sdGuruRiwayat = new SearchableDropdown({
 });
 
 sdGuruForm.setDisabled(true);
+
+// =====================================================================
+// CEK DUPLIKAT (siswa + tanggal sama) - peringatan langsung di form
+// Server tetap mengecek ulang saat submit, ini hanya untuk UX.
+// =====================================================================
+async function cekDuplikat(prefix) {
+  const tanggal = document.getElementById(prefix + '-tanggal').value;
+  const dd      = prefix === 'f' ? sdForm : sdEdit;
+  const nama    = dd.getValue();
+  const box     = document.getElementById(prefix === 'f' ? 'alertBox' : 'editAlertBox');
+  const excl    = prefix === 'e' ? (lastRowIndex || '') : '';
+
+  const clearDup = () => {
+    if (box.dataset.dup === '1') { box.style.display = 'none'; box.dataset.dup = ''; }
+  };
+
+  if (!tanggal || !nama || isTanggalCuti(tanggal)) { clearDup(); return; }
+
+  try {
+    const res  = await fetch(SCRIPT_URL + '?action=cekDuplikat&nama=' + encodeURIComponent(nama) +
+                 '&tanggal=' + encodeURIComponent(tanggal) + '&excludeRow=' + encodeURIComponent(excl));
+    const json = await res.json();
+
+    // abaikan hasil lama kalau pilihan sudah berubah
+    if (tanggal !== document.getElementById(prefix + '-tanggal').value) return;
+    if (nama !== dd.getValue()) return;
+
+    if (json.status === 'ok' && json.duplikat) {
+      showAlert(box.id, '⚠️ ' + json.message, 'error');
+      box.dataset.dup = '1';
+    } else {
+      clearDup();
+    }
+  } catch (e) { /* biarkan, server tetap cek ulang saat submit */ }
+}
+
+['f', 'e'].forEach(p => {
+  document.getElementById(p + '-tanggal').addEventListener('change', () => cekDuplikat(p));
+});
 
 // =====================================================================
 // UPDATE STATUS GURU BADGE (prefix: 'f' atau 'e')
@@ -924,7 +991,7 @@ function renderPaketInfo(prefix, nama, ke) {
       const sisa = total - ke_;
       baris2 = `Pertemuan ke-${ke_} dari ${total}` + (sisa > 0 ? ` · sisa ${sisa} setelah hari ini` : '');
       if (ke_ > total)        { warna='var(--red)';   bg='var(--red-bg)';   bd='rgba(248,113,113,.3)'; baris2 += ' · ⚠️ paket sudah habis, hubungi admin'; }
-      else if (ke_ === total) { warna='var(--amber)'; bg='var(--amber-bg)'; bd='rgba(251,191,36,.3)';  baris2 += ' · ⚠️ pertemuan terakhir paket'; }
+      else if (ke_ === total) { warna='var(--amber)'; bg='var(--amber-bg)'; bd='rgba(251,191,36,.3)';  baris2 += ' · ⚠️ pertemuan terakhir paket, setelah ini siswa otomatis Cuti sampai pembayaran tercatat'; }
     }
   } else {
     baris2 = 'Jumlah pertemuan paket belum diatur di sheet SPP';
@@ -1176,6 +1243,7 @@ function goNew() {
   document.getElementById('f-tanggal').value = todayStr();
   updateCutiBanner('f');
   document.getElementById('alertBox').style.display = 'none';
+  document.getElementById('alertBox').dataset.dup   = '';
 
   const box    = document.getElementById('f-pertemuan-box');
   const finput = document.getElementById('f-pertemuan');
@@ -1225,6 +1293,7 @@ function goEdit() {
   });
 
   document.getElementById('editAlertBox').style.display = 'none';
+  document.getElementById('editAlertBox').dataset.dup   = '';
   showView('edit');
 }
 
@@ -1290,7 +1359,8 @@ async function loadRiwayat() {
       `<div class="r-sum-box"><div class="r-sum-num">${r.total}</div><div class="r-sum-lbl">TOTAL</div></div>` +
       `<div class="r-sum-box"><div class="r-sum-num" style="color:var(--green)">${r.hadir}</div><div class="r-sum-lbl">HADIR</div></div>` +
       `<div class="r-sum-box"><div class="r-sum-num" style="color:var(--amber)">${r.izin}</div><div class="r-sum-lbl">IZIN</div></div>` +
-      `<div class="r-sum-box"><div class="r-sum-num" style="color:var(--red)">${r.alpha}</div><div class="r-sum-lbl">ALPHA</div></div>`;
+      `<div class="r-sum-box"><div class="r-sum-num" style="color:var(--red)">${r.alpha}</div><div class="r-sum-lbl">ALPHA</div></div>` +
+      `<div class="r-sum-box"><div class="r-sum-num" style="color:var(--red)">${r.rapel || 0}</div><div class="r-sum-lbl">RAPEL</div></div>`;
     sum.style.display = 'grid';
 
     if (!json.riwayat.length) {
@@ -1308,9 +1378,11 @@ async function loadRiwayat() {
         <div class="r-meta">
           ${x.pertemuanKe ? `<span class="badge badge-pertemuan">Ke-${x.pertemuanKe}</span>` : ''}
           ${guruBadge(x.statusGuru)}
+          ${x.rapel ? `<span class="badge badge-rapel">⏱ Rapel +${x.selisihHari} hari</span>` : ''}
         </div>
         ${x.materi ? `<div class="r-materi"><b>Materi:</b> ${escHtml(x.materi)}</div>` : ''}
         ${x.keterangan ? `<div class="r-ket">${escHtml(x.keterangan)}</div>` : ''}
+        ${x.inputAt ? `<div class="r-ts">🕒 Diinput: ${escHtml(x.inputAt)}</div>` : ''}
       </div>`).join('');
 
   } catch (err) {
@@ -1382,6 +1454,7 @@ function buildSummary(d) {
   const rows = [
     ['ID Siswa',      d.idSiswa ? `<span class="badge badge-id">${d.idSiswa}</span>` : '—'],
     ['Tanggal',       d.tanggal],
+    ['Waktu Kirim',   d.inputAt || '—'],
     ['Nama',          d.nama],
     ['Pertemuan Ke',  `<span class="badge badge-pertemuan">Ke-${d.pertemuanKe || '—'}</span>`],
     ['Status',        statusBadge(d.status)],
@@ -1400,6 +1473,18 @@ function buildSummary(d) {
 // =====================================================================
 // SUBMIT BARU
 // =====================================================================
+function tampilPeringatanPaket(json) {
+  const w = document.getElementById('success-warning');
+  if (json && json.paketHabis) {
+    w.innerHTML = '⚠️ <b>Paket siswa sudah habis.</b> Status siswa otomatis menjadi <b>Cuti</b>. ' +
+                  'Mohon informasikan ke wali murid untuk <b>melakukan pembayaran terlebih dahulu</b>. ' +
+                  'Setelah pembayaran tercatat, status siswa akan kembali Aktif otomatis.';
+    w.style.display = 'block';
+  } else {
+    w.style.display = 'none';
+  }
+}
+
 async function submitForm() {
   const tanggal    = document.getElementById('f-tanggal').value;
   const nama       = sdForm.getValue();
@@ -1413,6 +1498,7 @@ async function submitForm() {
   const videoFile  = document.getElementById('f-video').files[0];
 
   document.getElementById('alertBox').style.display = 'none';
+  document.getElementById('alertBox').dataset.dup   = '';
 
   if (!tanggal)  { showAlert('alertBox', '⚠️ Tanggal wajib diisi.', 'error'); return; }
   if (isTanggalCuti(tanggal)) { showAlert('alertBox', '🌴 Tanggal 1 otomatis cuti, tidak perlu absen.', 'error'); return; }
@@ -1449,7 +1535,8 @@ async function submitForm() {
         pertemuanKe : json.pertemuanKe || pertemuan || 1,
         idSiswa     : json.idSiswa     || idSiswa   || '',
         fotoUrl     : json.fotoUrl  || '',
-        videoUrl    : json.videoUrl || ''
+        videoUrl    : json.videoUrl || '',
+        inputAt     : json.inputAt  || ''
       };
       lastRowIndex = json.rowIndex || null;
 
@@ -1458,9 +1545,10 @@ async function submitForm() {
       document.getElementById('success-sub').textContent =
         'ID: ' + (json.id || '—') + ' · Tersimpan di spreadsheet';
       document.getElementById('summary-box').innerHTML = buildSummary(lastSubmitted);
+      tampilPeringatanPaket(json);
       showView('success');
     } else {
-      showAlert('alertBox', '❌ ' + (json.message || 'Gagal menyimpan'), 'error');
+      showAlert('alertBox', (json.duplikat ? '⚠️ ' : '❌ ') + (json.message || 'Gagal menyimpan'), 'error');
     }
   } catch (err) {
     showAlert('alertBox', '❌ Gagal menghubungi server. Cek URL Apps Script.', 'error');
@@ -1489,6 +1577,7 @@ async function updateForm() {
   const videoFile  = document.getElementById('e-video').files[0];
 
   document.getElementById('editAlertBox').style.display = 'none';
+  document.getElementById('editAlertBox').dataset.dup   = '';
 
   if (!tanggal)  { showAlert('editAlertBox', '⚠️ Tanggal wajib diisi.', 'error'); return; }
   if (isTanggalCuti(tanggal)) { showAlert('editAlertBox', '🌴 Tanggal 1 otomatis cuti, tidak perlu absen.', 'error'); return; }
@@ -1526,12 +1615,14 @@ async function updateForm() {
         pertemuanKe : json.pertemuanKe || pertemuan,
         idSiswa     : json.idSiswa     || lastSubmitted.idSiswa || '',
         fotoUrl     : json.fotoUrl  || lastSubmitted.fotoUrl  || '',
-        videoUrl    : json.videoUrl || lastSubmitted.videoUrl || ''
+        videoUrl    : json.videoUrl || lastSubmitted.videoUrl || '',
+        inputAt     : json.inputAt  || lastSubmitted.inputAt  || ''
       };
       document.getElementById('summary-box').innerHTML = buildSummary(lastSubmitted);
+      tampilPeringatanPaket(json);
       showView('success');
     } else {
-      showAlert('editAlertBox', '❌ ' + (json.message || 'Gagal menyimpan perubahan'), 'error');
+      showAlert('editAlertBox', (json.duplikat ? '⚠️ ' : '❌ ') + (json.message || 'Gagal menyimpan perubahan'), 'error');
     }
   } catch (err) {
     showAlert('editAlertBox', '❌ Gagal menghubungi server.', 'error');
